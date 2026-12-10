@@ -20,10 +20,12 @@ def cadastrar_franquia(franquia, nome_franquia):
     else:
         id = franquia[-1]["id"] + 1
 
+    filmes = []
     #criação nova franquia
     nova_franquia = {
         "id" : id,
-        "nome": nome_franquia
+        "nome": nome_franquia,
+        "filmes": filmes
     }
 
     #adiciona esse novo dicionario ao final de franquias
@@ -80,6 +82,154 @@ def alterar_franquia(franquia, id_franquia, novo_nome):
 
     #caso nenhum dos testes anteriores nao funcionem retorna erro
     return "Erro: Franquia não encontrada!"
+
+def excluir_franquia(franquia, id_franquia):
+
+    for franq in franquia:
+        if id_franquia == franq["id"]:
+
+            if len(franq["filmes"]) > 0:
+                return "Erro: Não é possível excluir! A franquia possui filmes cadastrados!"
+            else:
+                franquia.remove(franq)
+                return "Franquia removida com sucesso!"
+            
+       
+    return "Erro: Franquia não encontrada!"
+
+def listar_filmes_franquia(franquia, id_franquia):
+
+    for franq in franquia:
+        if id_franquia == franq["id"]:
+            if len(franq["filmes"]) != 0:
+
+                lista_de_filmes = []
+                for filmes in franq["filmes"]:
+                    lista_de_filmes.append(filmes["titulo"])
+
+                lista_de_filmes_exibida = ""
+                for filmes in lista_de_filmes:
+                    lista_de_filmes_exibida = lista_de_filmes_exibida + filmes + "\n"
+                    
+                return lista_de_filmes_exibida
+            else: 
+                return "Erro: A franquia não possui filmes cadastrados!"
+
+    return "Erro: Franquia não encontrada!"
+
+
+def listar_filmes_anteriores(franquia, id_franquia, filme_escolhido):
+    filme_escolhido = filme_escolhido.strip()
+
+    for franq in franquia:
+        if id_franquia == franq["id"]:
+
+            achei_filme = False
+            for filme in franq["filmes"]:
+                if filme_escolhido.lower() == filme["titulo"].lower():
+                    filme_ordem_cronologica = filme["ordem_cronologica"]
+                    achei_filme = True
+
+            if achei_filme == False:
+                return "Erro: Filme não cadastrado!" 
+
+
+            filmes_anteriores = []
+            for filme in franq["filmes"]:
+                if filme["ordem_cronologica"] < filme_ordem_cronologica:
+                    anteriores = f"{filme['titulo']}|{filme['ordem_cronologica']}"
+                    filmes_anteriores.append(anteriores)
+
+            if len(filmes_anteriores) == 0:
+                return "Erro: Não existe filmes anteriores a esse!"
+
+            else:
+                 mostrar_filmes = ""
+                 for filmes in filmes_anteriores:
+                    mostrar_filmes = mostrar_filmes + filmes + "\n"
+                                    
+            return mostrar_filmes
+               
+   
+    return "Erro: Franquia não encontrada!"
+
+
+
+def listar_ordem_cronologica(franquia, id_franquia):
+
+    for franq in franquia:
+        if id_franquia == franq["id"]:
+
+            if len(franq["filmes"]) != 0:
+
+                copia_filmes = []
+                for filme in franq["filmes"]:
+                    copia_filmes.append(filme)
+
+                ordenados = []
+
+                while len(copia_filmes) > 0:
+                    menor_filme = copia_filmes[0]
+                    for filme in copia_filmes:
+                        if filme["ordem_cronologica"] < menor_filme["ordem_cronologica"]:
+                            menor_filme = filme
+                    ordenados.append(menor_filme)
+                    copia_filmes.remove(menor_filme)
+
+                ordem_cronologica = ""
+                for filme in ordenados:
+                    ordem_cronologica = f"{ordem_cronologica} {filme['titulo']}| {filme['ordem_cronologica']}\n"
+
+                return ordem_cronologica
+            
+            else:
+                return "Erro: A franquia não possui filmes cadastrados!"
+
+    return "Erro: Franquia não encontrada!"
+
+def listar_ordem_de_lancamento(franquia, id_franquia):
+    for franq in franquia:
+        if id_franquia == franq["id"]:
+    
+            if len(franq["filmes"]) != 0:
+    
+                copia_filmes = []
+                for filme in franq["filmes"]:
+                    copia_filmes.append(filme)
+    
+                ordenados = []
+    
+                while len(copia_filmes) > 0:
+                    menor_filme = copia_filmes[0]
+                    for filme in copia_filmes:
+                        if filme["ordem_lancamento"] < menor_filme["ordem_lancamento"]:
+                            menor_filme = filme
+                    ordenados.append(menor_filme)
+                    copia_filmes.remove(menor_filme)
+    
+                ordem_de_lancamento= ""
+                for filme in ordenados:
+                    ordem_de_lancamento = f"{ordem_de_lancamento} {filme['titulo']}| {filme['ordem_lancamento']}\n"
+    
+                return ordem_de_lancamento
+                
+            else:
+                return "Erro: A franquia não possui filmes cadastrados!"
+    
+    return "Erro: Franquia não encontrada!"
+
+
+
+
+                  
+                   
+
+            
+               
+
+
+
+
             
     
              

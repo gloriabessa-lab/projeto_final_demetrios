@@ -16,7 +16,7 @@ def cadastrar_filme(franquias, id_franquia, titulo, ano, ordem_cronologica, orde
                 "titulo": str(titulo),
                 "ano": int(ano),
                 "ordem_cronologica": int(ordem_cronologica),
-                "ordem lancamento": int(ordem_lancamento)
+                "ordem_lancamento": int(ordem_lancamento)
             }
             franq["filmes"].append(novo_filme)
             return f"Filme '{novo_filme['titulo']}' cadastrado com sucesso na franquia '{franq['nome']}'!"
@@ -36,7 +36,7 @@ def listar_filmes(franquias):
                 linha.append(
                     f"[{filme['id']}] {filme['titulo']} ({filme['ano']}) | "
                     f"cronologica: {filme['ordem_cronologica']} | "
-                    f"lançamento: {filme['ordem lancamento']}"
+                    f"lançamento: {filme['ordem_lancamento']}"
                 )
         linha.append("-" * 40)
 
