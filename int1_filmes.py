@@ -16,7 +16,8 @@ def cadastrar_filme(franquias, id_franquia, titulo, ano, ordem_cronologica, orde
                 "titulo": str(titulo),
                 "ano": int(ano),
                 "ordem_cronologica": int(ordem_cronologica),
-                "ordem_lancamento": int(ordem_lancamento)
+                "ordem_lancamento": int(ordem_lancamento),
+                "assistido": False,
             }
             franq["filmes"].append(novo_filme)
             return f"Filme '{novo_filme['titulo']}' cadastrado com sucesso na franquia '{franq['nome']}'!"
@@ -36,15 +37,37 @@ def listar_filmes(franquias):
                 linha.append(
                     f"[{filme['id']}] {filme['titulo']} ({filme['ano']}) | "
                     f"cronologica: {filme['ordem_cronologica']} | "
-                    f"lançamento: {filme['ordem_lancamento']}"
+                    f"lançamento: {filme['ordem_lancamento']} |"
                 )
         linha.append("-" * 40)
 
     return "\n".join(linha)
 
-#teste
-if __name__ == "__main__":
-    franquias_teste = [{"id": 1, "nome": "Matrix", "filmes": []}]
-    print(cadastrar_filme(franquias_teste, 1, "Matrix", 1999, 1, 1))
-    print(listar_filmes(franquias_teste))
+def buscar_filme(franquias,termo):
+    termo = str(termo).lower()
+    achados = []
+
+    for franq in franquias:
+        for filme in franq["filmes"]:
+            if termo in filme["titulo"].lower():
+                achados.append(
+                    f"[{filme['id']}] {filme['titulo']} ({filme['ano']}) - franquia: {franq['nome']}"
+                )
+
+    if len(achados) == 0:
+        return f"Nenhum filme encontrado com '{termo}'."
+    return "\n".join(achados)
+
+def alterar_filme(franquias, id_franquia, id_filme, titulo, ano, ordem_cronologica, ordem_lancamento):
+    for franq in franquias:
+        if franq["id"] == id_franquia:
+            for filme in franq["filmes"]:
+                if filme["id"] == id_filme:
+                    filme["titulo"] = str(titulo)
+                    filme["ano"] = int(ano)
+                    filme["ordem_cronologica"] = int(ordem_cronologica)
+                    filme["ordem_lancamento"] = int(ordem_lancamento)
+                    return f"Filme '{filme['titulo']}' atualizado com sucesso!"
+            return "filme não encontrado nessa franquia."
+    return "franquia não encontrada."
 
