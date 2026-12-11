@@ -1,4 +1,19 @@
+
 Diário de IA — Projeto CineOrdem
+Integrante: Vanderson Antonio. Tema: Uso de "\n".join(...) para juntar textos Como a IA foi usada: Usei a IA para tirar dúvidas conceituais sobre como funciona o "\n".join(...) e para apontar onde estavam os erros no meu raciocínio.
+
+1. Entender como o "\n".join(...) funciona
+
+Minha dúvida: Eu já sabia que o return serve para devolver o resultado da função, mas não entendia o que o "\n".join(linha) fazia nem por que o "\n" vinha antes.
+
+O que eu aprendi: Entendi que o .join() pega vários itens de texto (como os elementos de uma lista) e junta tudo em um texto só, usando o que está entre aspas ("\n") como separador entre eles.
+
+2. Fazer cada item aparecer em uma linha diferente
+
+Minha dúvida: Eu não sabia como organizar os dados para que o resultado da função não saísse tudo grudado na mesma linha.
+
+O que eu aprendi: Aprendi que o "\n" representa uma quebra de linha, então, ao usar "\n".join(linha), cada item guardado em linha é exibido em uma linha separada na hora de retornar o resultado.
+
 
 Integrante: Integrante 2
 Tema: Uso de Dicionários
