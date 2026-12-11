@@ -57,7 +57,7 @@ def buscar_franquia(franquia, nome_franquia):
     #procura a franquia
     for franq in franquia:
         if nome_franquia.lower() == franq["nome"].lower():
-            return f"Franquia {nome_franquia} encontrada com sucesso!"
+            return f"Franquia encontrada com sucesso!\nDados:\nNome: {franq['nome']}\nId:{franq['id']}\nTotal de filmes: {len(franq['filmes'])}"
         
     return f"Franquia {nome_franquia} não encontrada!"
 
@@ -117,7 +117,6 @@ def listar_filmes_franquia(franquia, id_franquia):
 
     return "Erro: Franquia não encontrada!"
 
-
 def listar_filmes_anteriores(franquia, id_franquia, filme_escolhido):
     filme_escolhido = filme_escolhido.strip()
 
@@ -137,23 +136,30 @@ def listar_filmes_anteriores(franquia, id_franquia, filme_escolhido):
             filmes_anteriores = []
             for filme in franq["filmes"]:
                 if filme["ordem_cronologica"] < filme_ordem_cronologica:
-                    anteriores = f"{filme['titulo']}|{filme['ordem_cronologica']}"
+                    anteriores = filme
                     filmes_anteriores.append(anteriores)
+
 
             if len(filmes_anteriores) == 0:
                 return "Erro: Não existe filmes anteriores a esse!"
 
             else:
-                 mostrar_filmes = ""
-                 for filmes in filmes_anteriores:
-                    mostrar_filmes = mostrar_filmes + filmes + "\n"
+                ordenados = []
+                while len(filmes_anteriores) > 0:
+                    menor_filme = filmes_anteriores[0]
+                    for filme in filmes_anteriores:
+                        if filme["ordem_cronologica"] < menor_filme["ordem_cronologica"]:
+                            menor_filme = filme
+                    ordenados.append(menor_filme)
+                    filmes_anteriores.remove(menor_filme)
+                            
+                mostrar_filmes = ""
+                for filme in ordenados:
+                    mostrar_filmes = f"{mostrar_filmes} {filme['titulo']}| {filme['ordem_cronologica']}\n"
                                     
-            return mostrar_filmes
+                return mostrar_filmes
                
-   
     return "Erro: Franquia não encontrada!"
-
-
 
 def listar_ordem_cronologica(franquia, id_franquia):
 
@@ -161,13 +167,11 @@ def listar_ordem_cronologica(franquia, id_franquia):
         if id_franquia == franq["id"]:
 
             if len(franq["filmes"]) != 0:
-
                 copia_filmes = []
                 for filme in franq["filmes"]:
                     copia_filmes.append(filme)
 
                 ordenados = []
-
                 while len(copia_filmes) > 0:
                     menor_filme = copia_filmes[0]
                     for filme in copia_filmes:

@@ -1,0 +1,51 @@
+franquia_id;franquia_nome;filme_id;titulo;ano;ordem_cronologica;ordem_lancamento;assistido
+1;Star Wars;1;Star Wars: Episódio IV - Uma Nova Esperança;1977;6;1;False
+1;Star Wars;2;Star Wars: Episódio V - O Império Contra-Ataca;1980;7;2;False
+1;Star Wars;3;Star Wars: Episódio VI - O Retorno de Jedi;1983;8;3;False
+1;Star Wars;4;Star Wars: Episódio I - A Ameaça Fantasma;1999;1;4;False
+1;Star Wars;5;Star Wars: Episódio II - Ataque dos Clones;2002;2;5;False
+1;Star Wars;6;Star Wars: Episódio III - A Vingança dos Sith;2005;3;6;False
+1;Star Wars;7;Star Wars: Episódio VII - O Despertar da Força;2015;9;7;False
+1;Star Wars;8;Rogue One: Uma História Star Wars;2016;5;8;False
+1;Star Wars;9;Star Wars: Episódio VIII - Os Últimos Jedi;2017;10;9;False
+1;Star Wars;10;Han Solo: Uma História Star Wars;2018;4;10;False
+1;Star Wars;11;Star Wars: Episódio IX - A Ascensão Skywalker;2019;11;11;False
+2;Terra-média;1;O Senhor dos Anéis: A Sociedade do Anel;2001;4;1;False
+2;Terra-média;2;O Senhor dos Anéis: As Duas Torres;2002;5;2;False
+2;Terra-média;3;O Senhor dos Anéis: O Retorno do Rei;2003;6;3;False
+2;Terra-média;4;O Hobbit: Uma Jornada Inesperada;2012;1;4;False
+2;Terra-média;5;O Hobbit: A Desolação de Smaug;2013;2;5;False
+2;Terra-média;6;O Hobbit: A Batalha dos Cinco Exércitos;2014;3;6;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);1;Harry Potter e a Pedra Filosofal;2001;4;1;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);2;Harry Potter e a Câmara Secreta;2002;5;2;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);3;Harry Potter e o Prisioneiro de Azkaban;2004;6;3;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);4;Harry Potter e o Cálice de Fogo;2005;7;4;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);5;Harry Potter e a Ordem da Fênix;2007;8;5;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);6;Harry Potter e o Enigma do Príncipe;2009;9;6;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);7;Harry Potter e as Relíquias da Morte: Parte 1;2010;10;7;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);8;Harry Potter e as Relíquias da Morte: Parte 2;2011;11;8;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);9;Animais Fantásticos e Onde Habitam;2016;1;9;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);10;Animais Fantásticos: Os Crimes de Grindelwald;2018;2;10;False
+3;Mundo Bruxo (Harry Potter e Animais Fantásticos);11;Animais Fantásticos: Os Segredos de Dumbledore;2022;3;11;False
+4;Jogos Vorazes;1;Jogos Vorazes;2012;2;1;False
+4;Jogos Vorazes;2;Jogos Vorazes: Em Chamas;2013;3;2;False
+4;Jogos Vorazes;3;Jogos Vorazes: A Esperança - Parte 1;2014;4;3;False
+4;Jogos Vorazes;4;Jogos Vorazes: A Esperança - O Final;2015;5;4;False
+4;Jogos Vorazes;5;Jogos Vorazes - A Cantiga dos Pássaros e das Serpentes;2023;1;5;False
+5;Piratas do Caribe;1;Piratas do Caribe: A Maldição do Pérola Negra;2003;1;1;False
+5;Piratas do Caribe;2;Piratas do Caribe: O Baú da Morte;2006;2;2;False
+5;Piratas do Caribe;3;Piratas do Caribe: No Fim do Mundo;2007;3;3;False
+5;Piratas do Caribe;4;Piratas do Caribe: Navegando em Águas Misteriosas;2011;4;4;False
+5;Piratas do Caribe;5;Piratas do Caribe: A Vingança de Salazar;2017;5;5;False
+6;Jurassic Park / Jurassic World;1;Jurassic Park;1993;1;1;False
+6;Jurassic Park / Jurassic World;2;O Mundo Perdido: Jurassic Park;1997;2;2;False
+6;Jurassic Park / Jurassic World;3;Jurassic Park III;2001;3;3;False
+6;Jurassic Park / Jurassic World;4;Jurassic World: O Mundo dos Dinossauros;2015;4;4;False
+6;Jurassic Park / Jurassic World;5;Jurassic World: Reino Ameaçado;2018;5;5;False
+6;Jurassic Park / Jurassic World;6;Jurassic World: Domínio;2022;6;6;False
+6;Jurassic Park / Jurassic World;7;Jurassic World: Recomeço;2025;7;7;False
+7;A Saga Crepúsculo;1;Crepúsculo;2008;1;1;False
+7;A Saga Crepúsculo;2;A Saga Crepúsculo: Lua Nova;2009;2;2;False
+7;A Saga Crepúsculo;3;A Saga Crepúsculo: Eclipse;2010;3;3;False
+7;A Saga Crepúsculo;4;A Saga Crepúsculo: Amanhecer - Parte 1;2011;4;4;False
+7;A Saga Crepúsculo;5;A Saga Crepúsculo: Amanhecer - Parte 2;2012;5;5;False
