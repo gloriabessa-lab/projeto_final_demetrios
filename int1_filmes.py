@@ -71,3 +71,12 @@ def alterar_filme(franquias, id_franquia, id_filme, titulo, ano, ordem_cronologi
             return "filme não encontrado nessa franquia."
     return "franquia não encontrada."
 
+def excluir_filme(franquias, id_franquia, id_filme):
+    for franq in franquias:
+        if franq["id"] == id_franquia:
+            for filme in franq["filmes"]:
+                if filme["id"] == id_filme:
+                    franq["filmes"].remove(filme)
+                    return f"Filme '{filme['titulo']}' excluído com sucesso!"
+            return "filme não encontrado nessa franquia."
+    return "franquia não encontrada."
