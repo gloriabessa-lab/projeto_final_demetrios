@@ -4,24 +4,19 @@
 import csv
 import os
 
-ARQUIVO_CSV = "cineordem.csv"
-CABECALHO = [
-    "franquia_id",
-    "franquia_nome",
-    "filme_id",
-    "titulo",
-    "ano",
-    "ordem_cronologica",
-    "ordem_lancamento",
-    "assistido",
+ARQUIVO_CSV_PADRAO = "cineordem.csv"
+
+CABECALHO_CSV = [
+    "franquia_id", "franquia_nome", "filme_id", "titulo",
+    "ano", "ordem_cronologica", "ordem_lancamento", "assistido"
 ]
 
 
-def salvar_dados(franquias, caminho=ARQUIVO_CSV):
+def salvar_dados_csv(franquias, caminho_arquivo=ARQUIVO_CSV_PADRAO):
     try:
-        with open(caminho, mode="w", newline="", encoding="utf-8") as f:
-            escritor = csv.writer(f, delimiter=";")
-            escritor.writerow(CABECALHO)
+        with open(caminho_arquivo, "w", newline="", encoding="utf-8") as arquivo:
+            escritor = csv.writer(arquivo, delimiter=";")
+            escritor.writerow(CABECALHO_CSV)
 
             for franq in franquias:
                 if not franq["filmes"]:
@@ -29,58 +24,56 @@ def salvar_dados(franquias, caminho=ARQUIVO_CSV):
                 else:
                     for filme in franq["filmes"]:
                         escritor.writerow([
-                            franq["id"],
-                            franq["nome"],
-                            filme["id"],
-                            filme["titulo"],
-                            filme["ano"],
-                            filme["ordem_cronologica"],
-                            filme["ordem_lancamento"],
-                            str(bool(filme.get("assistido", False))),
+                            franq["id"], franq["nome"], filme["id"],
+                            filme["titulo"], filme["ano"],
+                            filme["ordem_cronologica"], filme["ordem_lancamento"],
+                            str(bool(filme.get("assistido", False)))
                         ])
+
         return True
+
     except OSError as erro:
-        print(f"Erro ao gravar '{caminho}': {erro}")
+        print(f"Erro ao salvar arquivo CSV: {erro}")
         return False
 
 
-def carregar_dados(caminho=ARQUIVO_CSV):
+def carregar_dados_csv(caminho_arquivo=ARQUIVO_CSV_PADRAO):
     franquias = []
-    if not os.path.exists(caminho):
+
+    if not os.path.exists(caminho_arquivo):
         return franquias
 
-    mapa = {}
     try:
-        with open(caminho, mode="r", newline="", encoding="utf-8") as f:
-            linhas = list(csv.reader(f, delimiter=";"))
+        with open(caminho_arquivo, "r", newline="", encoding="utf-8") as arquivo:
+            linhas = list(csv.reader(arquivo, delimiter=";"))
 
-        if not linhas:
-            return franquias
+        mapa = {}
 
-        inicio = 1 if linhas[0] and linhas[0][0] == "franquia_id" else 0
-
-        for linha in linhas[inicio:]:
-            if not linha or len(linha) < 2:
+        for linha in linhas[1:] if linhas and linhas[0][0] == "franquia_id" else linhas:
+            if len(linha) < 2:
                 continue
 
-            franq_id = int(linha[0].strip())
-            franq_nome = linha[1].strip()
+            id_franquia = int(linha[0].strip())
 
-            if franq_id not in mapa:
-                nova_franq = {"id": franq_id, "nome": franq_nome, "filmes": []}
-                mapa[franq_id] = nova_franq
-                franquias.append(nova_franq)
+            if id_franquia not in mapa:
+                mapa[id_franquia] = {
+                    "id": id_franquia,
+                    "nome": linha[1].strip(),
+                    "filmes": []
+                }
+                franquias.append(mapa[id_franquia])
 
-            if len(linha) >= 8 and linha[2].strip() != "":
-                mapa[franq_id]["filmes"].append({
-                    "id": int(linha[2].strip()),
+            if len(linha) >= 8 and linha[2].strip():
+                mapa[id_franquia]["filmes"].append({
+                    "id": int(linha[2]),
                     "titulo": linha[3].strip(),
-                    "ano": int(linha[4].strip()),
-                    "ordem_cronologica": int(linha[5].strip()),
-                    "ordem_lancamento": int(linha[6].strip()),
-                    "assistido": linha[7].strip().lower() in ("true", "1", "sim", "yes"),
+                    "ano": int(linha[4]),
+                    "ordem_cronologica": int(linha[5]),
+                    "ordem_lancamento": int(linha[6]),
+                    "assistido": linha[7].strip().lower() in ("true", "1", "sim", "yes")
                 })
-    except (OSError, ValueError) as erro:
-        print(f"Aviso ao ler '{caminho}': {erro}")
+
+    except (OSError, ValueError, IndexError) as erro:
+        print(f"Aviso ao ler '{caminho_arquivo}': {erro}")
 
     return franquias

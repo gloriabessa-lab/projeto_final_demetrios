@@ -221,22 +221,3 @@ def listar_ordem_de_lancamento(franquia, id_franquia):
                 return "Erro: A franquia não possui filmes cadastrados!"
     
     return "Erro: Franquia não encontrada!"
-
-
-
-
-                  
-                   
-
-            
-               
-
-
-
-
-            
-    
-             
-
-
-
