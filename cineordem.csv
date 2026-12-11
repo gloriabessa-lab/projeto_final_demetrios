@@ -1,3 +1,4 @@
+
 franquia_id;franquia_nome;filme_id;titulo;ano;ordem_cronologica;ordem_lancamento;assistido
 1;Star Wars;1;Star Wars: Episódio IV - Uma Nova Esperança;1977;6;1;False
 1;Star Wars;2;Star Wars: Episódio V - O Império Contra-Ataca;1980;7;2;False
@@ -49,3 +50,6 @@ franquia_id;franquia_nome;filme_id;titulo;ano;ordem_cronologica;ordem_lancamento
 7;A Saga Crepúsculo;3;A Saga Crepúsculo: Eclipse;2010;3;3;False
 7;A Saga Crepúsculo;4;A Saga Crepúsculo: Amanhecer - Parte 1;2011;4;4;False
 7;A Saga Crepúsculo;5;A Saga Crepúsculo: Amanhecer - Parte 2;2012;5;5;False
+
+franquia_id;franquia_nome;filme_id;titulo;ano;ordem_cronologica;ordem_lancamento;assistido
+2d135b9635f35ce224c3ddbb97c0e2bfe0072678
